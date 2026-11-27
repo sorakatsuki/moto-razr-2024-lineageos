@@ -1,0 +1,25 @@
+# Private handset hardware-contract captures (may contain serial/IMEI props)
+contract/
+
+# Extracted stock firmware images and proprietary vendor blobs
+firmware/
+vendor/
+*.img
+*.bin
+*.apk
+*.so
+*.ko
+
+# Prebuilt kernel/dtb/dtbo binaries staged from stock firmware
+device/motorola/aito/prebuilts/kernel
+device/motorola/aito/prebuilts/dtb.img
+device/motorola/aito/prebuilts/dtbo.img
+
+# OS, editor, and Python artifacts
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+*.swp
+*.swo
+*~

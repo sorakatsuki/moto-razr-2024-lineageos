@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Foldable & hardware framework overlay for motorola aito (Razr 2024 / Razr 50, MT6878).
+
+    PROVENANCE:
+      - Display shape, crease, refresh rates, brightness curve, SFPS, AOD, DT2W,
+        and postures extracted directly from stock aito RRO APKs (V2UC35M.55-34-1):
+          * product/overlay/framework-res__aito_g_sys__auto_generated_rro_product.apk
+          * vendor/overlay/framework-res__auto_generated_rro_vendor.apk
+          * vendor/overlay/MotoFrameworkResOverlayDeviceConfigAito.apk
+      - Multi-display AOSP wiring (wake/sleep states, fold_lock_behavior,
+        gestural nav, no-mirroring, empty secondary cutout) adapted from
+        drabikp/android_device_motorola_arcfox.
+-->
+<resources>
+    <!-- Device states matching fold/device_state_configuration.xml (0..6) -->
+    <integer-array name="config_foldedDeviceStates">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </integer-array>
+
+    <integer-array name="config_halfFoldedDeviceStates">
+        <item>4</item>
+    </integer-array>
+
+    <integer-array name="config_openDeviceStates">
+        <item>5</item>
+        <item>6</item>
+    </integer-array>
+
+    <integer-array name="config_rearDisplayDeviceStates">
+    </integer-array>
+
+    <!-- Wake inner screen on unfold (4,5,6); trigger sleep/fold-lock policy on close (0,1) -->
+    <integer-array name="config_deviceStatesOnWhichToWakeUp">
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+    </integer-array>
+
+    <integer-array name="config_deviceStatesOnWhichToSleep">
+        <item>0</item>
+        <item>1</item>
+    </integer-array>
+
+    <!-- Expose AOSP "Continue using apps on fold" setting (Always / Swipe up / Never) -->
+    <bool name="config_fold_lock_behavior">true</bool>
+
+    <!-- Device-state -> Jetpack WindowManager posture map (matches stock aito RRO) -->
+    <string-array name="config_device_state_postures" translatable="false">
+        <item>0:1</item>
+        <item>1:1</item>
+        <item>2:1</item>
+        <item>3:1</item>
+        <item>4:2</item>
+        <item>5:3</item>
+        <item>6:3</item>
+    </string-array>
+
+    <!-- Cover panel owns its own content; do not mirror inner display onto outer panel -->
+    <bool name="config_localDisplaysMirrorContent">false</bool>
+
+    <!-- Gestural navigation bar (full NavigationBarModeGesturalOverlay resource set) -->
+    <bool name="config_showNavigationBar">true</bool>
+    <integer name="config_navBarInteractionMode">2</integer>
+    <bool name="config_navBarCanMove">false</bool>
+    <bool name="config_navBarTapThrough">true</bool>
+    <bool name="config_imeDrawsImeNavBar">true</bool>
+    <dimen name="config_backGestureInset">30dp</dimen>
+    <bool name="config_navBarNeedsScrim">false</bool>
+    <integer name="config_navBarOpacityMode">2</integer>
+    <bool name="config_allowSeamlessRotationDespiteNavBarMoving">true</bool>
+    <bool name="config_navBarAlwaysShowOnSideEdgeGesture">true</bool>
+    <bool name="config_attachNavBarToAppDuringTransition">true</bool>
+
+    <!-- Display geometry (stock aito RRO: 100px corners, top-center punch-hole, y=1320 crease) -->
+    <dimen name="rounded_corner_radius">100px</dimen>
+    <dimen name="rounded_corner_radius_top">100px</dimen>
+    <dimen name="rounded_corner_radius_bottom">100px</dimen>
+    <string translatable="false" name="config_mainBuiltInDisplayCutout">M -45,0 L 45,0 L 45,108 L -45,108 Z</string>
+    <string translatable="false" name="config_secondaryBuiltInDisplayCutout"></string>
+    <string name="config_display_features" translatable="false">fold-[0,1320,1080,1320]</string>
+
+    <!-- Per-display resource index: index 0 = inner, index 1 = outer cover display.
+         Run scripts/patch-display-ids.py to replace AITO_INNER_DISPLAY_ID from dumpsys display. -->
+    <string-array name="config_displayUniqueIdArray" translatable="false">
+        <item>local:AITO_INNER_DISPLAY_ID</item>
+        <item>local:4627039422300187651</item>
+    </string-array>
+
+    <!-- Refresh rate (stock aito vendor RRO & DeviceConfigAito: 24-120 Hz inner, 60-90 Hz outer) -->
+    <integer name="config_defaultRefreshRate">0</integer>
+    <integer name="config_defaultPeakRefreshRate">120</integer>
+    <integer name="config_defaultMinRefreshRate">24</integer>
+
+    <!-- Always-on display, Doze, and Double-tap-to-wake (stock aito product RRO) -->
+    <bool name="config_double_tap_to_wake_supported">true</bool>
+    <bool name="config_dozeAfterScreenOff">true</bool>
+    <bool name="config_dozeAlwaysOnDisplayAvailable">true</bool>
+    <bool name="config_dozeAlwaysOnEnabled">false</bool>
+    <bool name="config_powerDecoupleAutoSuspendModeFromDisplay">true</bool>
+    <bool name="config_powerDecoupleInteractiveModeFromDisplay">true</bool>
+    <bool name="config_unplugTurnsOnScreen">true</bool>
+    <string name="config_dozeComponent" translatable="false">com.android.systemui/com.android.systemui.doze.DozeService</string>
+
+    <!-- Adaptive brightness & backlight curve (verbatim from MotoFrameworkResOverlayDeviceConfigAito.apk) -->
+    <bool name="config_automatic_brightness_available">true</bool>
+    <bool name="config_nightDisplayAvailable">true</bool>
+    <integer name="config_autoBrightnessBrighteningLightDebounce">500</integer>
+    <integer name="config_autoBrightnessDarkeningLightDebounce">500</integer>
+    <item name="config_screenBrightnessSettingMinimumFloat" format="float" type="dimen">0.026506964</item>
+    <item name="config_screenBrightnessSettingMaximumFloat" format="float" type="dimen">1.0</item>
+    <item name="config_screenBrightnessSettingDefaultFloat" format="float" type="dimen">0.38188976</item>
+    <item name="config_screenBrightnessDimFloat" format="float" type="dimen">0.026506964</item>
+    <item name="config_screenBrightnessDozeFloat" format="float" type="dimen">0.5</item>
+    <integer name="config_screenBrightnessSettingMinimum">1</integer>
+    <integer name="config_screenBrightnessSettingDefault">98</integer>
+    <integer name="config_screenBrightnessDark">1</integer>
+    <integer name="config_screenBrightnessDim">1</integer>
+    <integer name="config_screenBrightnessDoze">17</integer>
+
+    <integer-array name="config_autoBrightnessLevels">
+        <item>2</item>
+        <item>4</item>
+        <item>10</item>
+        <item>20</item>
+        <item>40</item>
+        <item>100</item>
+        <item>325</item>
+        <item>1250</item>
+        <item>3500</item>
+        <item>5000</item>
+        <item>10000</item>
+        <item>20000</item>
+        <item>30000</item>
+        <item>200000</item>
+    </integer-array>
+
+    <array name="config_autoBrightnessDisplayValuesNits">
+        <item>3</item>
+        <item>7</item>
+        <item>10</item>
+        <item>24</item>
+        <item>64</item>
+        <item>82</item>
+        <item>90</item>
+        <item>105</item>
+        <item>192</item>
+        <item>412</item>
+        <item>500</item>
+        <item>700</item>
+        <item>1000</item>
+        <item>1200</item>
+        <item>1500</item>
+    </array>
+
+    <integer-array name="config_screenBrightnessBacklight">
+        <item>7</item>
+        <item>26</item>
+        <item>34</item>
+        <item>52</item>
+        <item>85</item>
+        <item>95</item>
+        <item>99</item>
+        <item>107</item>
+        <item>141</item>
+        <item>197</item>
+        <item>219</item>
+        <item>228</item>
+        <item>240</item>
+        <item>246</item>
+        <item>255</item>
+    </integer-array>
+
+    <array name="config_screenBrightnessNits">
+        <item>3</item>
+        <item>7</item>
+        <item>10</item>
+        <item>24</item>
+        <item>64</item>
+        <item>82</item>
+        <item>90</item>
+        <item>105</item>
+        <item>192</item>
+        <item>412</item>
+        <item>500</item>
+        <item>700</item>
+        <item>1000</item>
+        <item>1200</item>
+        <item>1500</item>
+    </array>
+</resources>

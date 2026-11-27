@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<!--
+    INNER display template for motorola aito (Razr 2024 / Razr 50, MT6878).
+
+    Panel geometry (verified from stock aito RRO APKs):
+      - 6.9" LTPO pOLED, 1080x2640 @ 420 dpi
+      - Refresh range: 24-120 Hz
+      - Punch-hole cutout: M -45,0 L 45,0 L 45,108 L -45,108 Z
+      - Crease line: fold-[0,1320,1080,1320]
+
+    Run `python3 scripts/patch-display-ids.py contract/open/dumpsys-display.txt`
+    to instantiate this file as fold/display_id_<INNER_ID>.xml.
+-->
+<displayConfiguration>
+    <name>Inner Display</name>
+
+    <autoBrightness enabled="true">
+    </autoBrightness>
+</displayConfiguration>

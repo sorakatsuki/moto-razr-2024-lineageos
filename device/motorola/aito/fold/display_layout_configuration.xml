@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<!--
+    Display layout for motorola aito (Razr 2024 / Razr 50, MT6878).
+
+    VERIFIED OUTER DISPLAY ADDRESS (from stock vendor/usr/idc/gdx_cli_0.idc):
+        local:4627039422300187651   1056x1066   density 360   OUTER (cover)
+
+    IMPORTANT - INNER DISPLAY ADDRESS MUST BE CAPTURED FROM YOUR HANDSET:
+        Do NOT guess the inner physical display ID! An address off by 1 disables
+        the inner panel silently at boot. Connect your stock Razr 2024 over ADB
+        and run:
+            ./scripts/capture-contract.sh open
+            python3 scripts/patch-display-ids.py contract/open/dumpsys-display.txt
+
+        That script automatically replaces AITO_INNER_DISPLAY_ID below (and in
+        overlay-lineage/frameworks/base/core/res/res/values/config.xml) and
+        generates fold/display_id_<INNER_ID>.xml from the template.
+        (On MediaTek MT6878, expect 4627039422300187648 or 4627039422300187650,
+         but ALWAYS confirm via dumpsys display.)
+-->
+<layouts>
+    <!-- 0 CLOSED_HALL: lid shut. Outer cover panel is primary. -->
+    <layout>
+        <state>0</state>
+        <display enabled="true" defaultDisplay="true">
+            <address>4627039422300187651</address>
+        </display>
+        <display enabled="false">
+            <address>AITO_INNER_DISPLAY_ID</address>
+        </display>
+    </layout>
+
+    <!-- 1 CLOSED: lid open but hinge < 45 deg. Outer cover panel is primary. -->
+    <layout>
+        <state>1</state>
+        <display enabled="true" defaultDisplay="true">
+            <address>4627039422300187651</address>
+        </display>
+        <display enabled="false">
+            <address>AITO_INNER_DISPLAY_ID</address>
+        </display>
+    </layout>
+
+    <!-- 2 TENT: crease up, propped on edges. Outer cover panel faces user. -->
+    <layout>
+        <state>2</state>
+        <display enabled="true" defaultDisplay="true">
+            <address>4627039422300187651</address>
+        </display>
+        <display enabled="false">
+            <address>AITO_INNER_DISPLAY_ID</address>
+        </display>
+    </layout>
+
+    <!-- 3 HALF_OPENED_QVD: posture 45..90 deg. Outer cover panel is primary. -->
+    <layout>
+        <state>3</state>
+        <display enabled="true" defaultDisplay="true">
+            <address>4627039422300187651</address>
+        </display>
+        <display enabled="false">
+            <address>AITO_INNER_DISPLAY_ID</address>
+        </display>
+    </layout>
+
+    <!-- 4 HALF_OPENED_MAIN: posture 90..180 deg exclusive. Inner panel takes over. -->
+    <layout>
+        <state>4</state>
+        <display enabled="true" defaultDisplay="true">
+            <address>AITO_INNER_DISPLAY_ID</address>
+        </display>
+        <display enabled="false">
+            <address>4627039422300187651</address>
+        </display>
+    </layout>
+
+    <!-- 5 OPENED: fully flat, 180 deg. Inner panel is primary. -->
+    <layout>
+        <state>5</state>
+        <display enabled="true" defaultDisplay="true">
+            <address>AITO_INNER_DISPLAY_ID</address>
+        </display>
+        <display enabled="false">
+            <address>4627039422300187651</address>
+        </display>
+    </layout>
+
+    <!-- 6 OPENED_HALL: lid-switch fallback when posture sensor unavailable. -->
+    <layout>
+        <state>6</state>
+        <display enabled="true" defaultDisplay="true">
+            <address>AITO_INNER_DISPLAY_ID</address>
+        </display>
+        <display enabled="false">
+            <address>4627039422300187651</address>
+        </display>
+    </layout>
+</layouts>

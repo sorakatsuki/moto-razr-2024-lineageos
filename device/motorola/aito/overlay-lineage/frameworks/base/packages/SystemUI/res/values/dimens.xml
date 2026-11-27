@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SystemUI geometry for motorola aito (Razr 2024 / Razr 50).
+
+    Values extracted verbatim from stock aito product/overlay/SystemUI__aito_g_sys__auto_generated_rro_product.apk:
+      - dimen/real_rounded_corner_radius          = 100px
+      - dimen/rounded_corner_content_padding      = 32px
+      - bool/config_enableDisplayCutoutProtection = true
+      - string/config_frontBuiltInDisplayCutoutProtection = M 500,57 a 39,39 0 1 0 78,0 a 39,39 0 1 0 -78,0 Z
+-->
+<resources>
+    <dimen name="real_rounded_corner_radius">100px</dimen>
+    <dimen name="rounded_corner_content_padding">32px</dimen>
+    <bool name="config_enableDisplayCutoutProtection">true</bool>
+    <string name="config_frontBuiltInDisplayCutoutProtection" translatable="false">M 500,57 a 39,39 0 1 0 78,0 a 39,39 0 1 0 -78,0 Z</string>
+</resources>

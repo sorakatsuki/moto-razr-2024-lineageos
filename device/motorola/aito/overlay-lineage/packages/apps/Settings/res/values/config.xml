@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Settings overlay for motorola aito (Razr 2024 / Razr 50).
+    Exposes peak refresh rate selector in Display settings (60 / 90 / 120 Hz).
+-->
+<resources>
+    <bool name="config_show_peak_refresh_rate_switch">true</bool>
+</resources>

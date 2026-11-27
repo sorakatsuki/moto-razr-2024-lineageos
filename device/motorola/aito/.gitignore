@@ -1,0 +1,9 @@
+# Extracted stock kernel/dtb/dtbo binaries are not tracked in git
+prebuilts/kernel
+prebuilts/dtb.img
+prebuilts/dtbo.img
+*.img
+*.bin
+*.apk
+*.swp
+__pycache__/

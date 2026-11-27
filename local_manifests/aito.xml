@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Motorola razr 2024 / razr 50 (aito, MediaTek MT6878 / Dimensity 7300X)
+  Local manifest for LineageOS 23.2 (Android 16) bring-up.
+
+  Usage on an x86_64 Linux build host (32 GB+ RAM, 400 GB+ free SSD):
+
+      See README.md for exact repo init / repo sync commands (XML comments
+      cannot contain double-hyphen CLI flags).
+      Copy this file to .repo/local_manifests/aito.xml before running repo sync.
+
+  Then copy this workspace's device/motorola/aito into ~/android/lineage-aito/device/motorola/aito
+  (or replace the commented device/motorola/aito project below with your own GitHub repo).
+
+  Proprietary blobs under vendor/motorola/aito are NOT published here; extract them
+  from your own XT2453 Motorola RSA stock firmware using scripts/extract-firmware.sh
+  followed by device/motorola/aito/extract-files.sh.
+-->
+<manifest>
+
+  <remote name="gh-moto" fetch="https://github.com/MotorolaMobilityLLC" />
+  <remote name="gh-los"  fetch="https://github.com/LineageOS" />
+
+  <!-- ==================================================================
+       1. LineageOS MediaTek, Motorola & Compatibility HALs (lineage-23.2)
+       ================================================================== -->
+  <project path="hardware/mediatek"
+           name="android_hardware_mediatek"
+           remote="gh-los"
+           revision="refs/heads/lineage-23.2" />
+
+  <project path="hardware/motorola"
+           name="android_hardware_motorola"
+           remote="gh-los"
+           revision="refs/heads/lineage-23.2" />
+
+  <project path="hardware/lineage/compat"
+           name="android_hardware_lineage_compat"
+           remote="gh-los"
+           revision="refs/heads/lineage-23.2" />
+
+  <!-- ==================================================================
+       2. Device Tree (copy locally or uncomment once pushed to GitHub)
+       ================================================================== -->
+  <!--
+  <project path="device/motorola/aito"
+           name="sorakatsuki/android_device_motorola_aito"
+           remote="github"
+           revision="refs/heads/lineage-23.2" />
+  -->
+
+  <!-- ==================================================================
+       3. Official Motorola MT6878 Kernel & Out-of-Tree Kernel Modules
+          Verified tag for aito Android 16 train: MMI-W1UCS36H.96-35-8-9
+          (For Android 14 stock train, substitute MMI-U3UCS34.63-88-12-1.)
+       ================================================================== -->
+  <project path="kernel/motorola/mt6878"
+           name="kernel-mtk"
+           remote="gh-moto"
+           revision="refs/tags/MMI-W1UCS36H.96-35-8-9"
+           clone-depth="1" />
+
+  <project path="kernel/motorola/mt6878-modules/motorola"
+           name="motorola-kernel-modules"
+           remote="gh-moto"
+           revision="refs/tags/MMI-W1UCS36H.96-35-8-9"
+           clone-depth="1" />
+
+  <project path="kernel/motorola/mt6878-modules/mediatek/mtkcam"
+           name="vendor-mediatek-kernel_modules-mtkcam"
+           remote="gh-moto"
+           revision="refs/tags/MMI-W1UCS36H.96-35-8-9"
+           clone-depth="1" />
+
+  <project path="kernel/motorola/mt6878-modules/mediatek/gpu"
+           name="vendor-mediatek-kernel_modules-gpu"
+           remote="gh-moto"
+           revision="refs/tags/MMI-W1UCS36H.96-35-8-9"
+           clone-depth="1" />
+
+  <project path="kernel/motorola/mt6878-modules/mediatek/connectivity/common"
+           name="vendor-mediatek-kernel_modules-connectivity-common"
+           remote="gh-moto"
+           revision="refs/tags/MMI-W1UCS36H.96-35-8-9"
+           clone-depth="1" />
+
+  <project path="kernel/motorola/mt6878-modules/mediatek/connectivity/conninfra"
+           name="vendor-mediatek-kernel_modules-connectivity-conninfra"
+           remote="gh-moto"
+           revision="refs/tags/MMI-W1UCS36H.96-35-8-9"
+           clone-depth="1" />
+
+  <project path="kernel/motorola/mt6878-modules/mediatek/connectivity/connfem"
+           name="vendor-mediatek-kernel_modules-connectivity-connfem"
+           remote="gh-moto"
+           revision="refs/tags/MMI-W1UCS36H.96-35-8-9"
+           clone-depth="1" />
+
+  <project path="kernel/motorola/mt6878-modules/mediatek/connectivity/bt/mt66xx"
+           name="vendor-mediatek-kernel_modules-connectivity-bt-mt66xx"
+           remote="gh-moto"
+           revision="refs/tags/MMI-W1UCS36H.96-35-8-9"
+           clone-depth="1" />
+
+  <project path="kernel/motorola/mt6878-modules/mediatek/connectivity/gps"
+           name="vendor-mediatek-kernel_modules-connectivity-gps"
+           remote="gh-moto"
+           revision="refs/tags/MMI-W1UCS36H.96-35-8-9"
+           clone-depth="1" />
+
+  <project path="kernel/motorola/mt6878-modules/mediatek/connectivity/wlan/core/gen4m"
+           name="vendor-mediatek-kernel_modules-connectivity-wlan-core-gen4m"
+           remote="gh-moto"
+           revision="refs/tags/MMI-W1UCS36H.96-35-8-9"
+           clone-depth="1" />
+
+  <project path="kernel/motorola/mt6878-modules/mediatek/connectivity/wlan/adaptor"
+           name="vendor-mediatek-kernel_modules-connectivity-wlan-adaptor"
+           remote="gh-moto"
+           revision="refs/tags/MMI-W1UCS36H.96-35-8-9"
+           clone-depth="1" />
+
+  <project path="kernel/motorola/mt6878-modules/mediatek/udc"
+           name="vendor-mediatek-kernel_modules-udc"
+           remote="gh-moto"
+           revision="refs/tags/MMI-W1UCS36H.96-35-8-9"
+           clone-depth="1" />
+
+  <project path="kernel/motorola/mt6878-modules/mediatek/hbt_driver_cus"
+           name="vendor-mediatek-kernel_modules-hbt_driver_cus"
+           remote="gh-moto"
+           revision="refs/tags/MMI-W1UCS36H.96-35-8-9"
+           clone-depth="1" />
+
+</manifest>

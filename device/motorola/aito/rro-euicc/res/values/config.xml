@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+
+     Values extracted verbatim from stock aito
+     product/overlay/framework-res__aito_g_sys__auto_generated_rro_product.apk
+-->
+<resources>
+    <!-- Physical slot 0 = nano-SIM, slot 1 = soldered eUICC -->
+    <integer-array name="non_removable_euicc_slots">
+        <item>1</item>
+    </integer-array>
+
+    <string-array name="config_telephonyEuiccDeviceCapabilities" translatable="false">
+        <item>gsm,11</item>
+        <item>utran,9</item>
+        <item>eutran,15</item>
+    </string-array>
+
+    <integer name="config_num_physical_slots">2</integer>
+</resources>

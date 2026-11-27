@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<!--
+    OUTER (cover) display, motorola aito (Razr 2024 / Razr 50, MT6878).
+
+    Verified from stock aito (V2UC35M.55-34-1):
+      - Physical address: local:4627039422300187651 (vendor/usr/idc/gdx_cli_0.idc)
+      - Panel geometry:   3.6" pOLED, 1056x1066 @ 360 dpi (config_default_cli_display_density=360)
+      - Refresh range:    60-90 Hz (config_defaultMinRefreshRateCli=60)
+-->
+<displayConfiguration>
+    <name>Outer Display</name>
+
+    <quirks>
+        <quirk>canSetBrightnessViaHwc</quirk>
+    </quirks>
+
+    <autoBrightness enabled="true">
+    </autoBrightness>
+
+    <densityMapping>
+        <density>
+            <width>1056</width>
+            <height>1066</height>
+            <density>360</density>
+        </density>
+    </densityMapping>
+</displayConfiguration>
